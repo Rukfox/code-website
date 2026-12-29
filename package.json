@@ -1,0 +1,13 @@
+{
+  "name": "rukfox-code-brand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check server.mjs && node --check dist/app.js && node --check dist/release-view.js && node --check dist/benchmark-view.js && node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
