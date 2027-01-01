@@ -17,3 +17,13 @@ test('public page never loads release rendering or download links', async () => 
   assert.match(html, /Public release coming soon/);
   assert.doesNotMatch(html, /release-view\.js|releases\.json|download|\bdownloads\b/i);
 });
+
+test('contact section includes the owner’s contact links', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  for (const link of [
+    'mailto:harshgupta3341@gmail.com',
+    'https://github.com/Harsh3341',
+    'https://www.linkedin.com/in/harshgupta-in',
+    'https://x.com/harshguptatwt',
+  ]) assert.ok(html.includes(link), 'missing ' + link);
+});

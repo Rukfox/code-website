@@ -33,7 +33,7 @@ Open http://127.0.0.1:4173 to preview the site. Set `PORT` to change the local p
 
 ## Contact configuration
 
-Set `contactDestination` in `dist/contact.js` to an owner-verified HTTPS contact page or mailto address before publication. Email requests include a pre-release testing access subject. Until configured, the page explains that contact details are unavailable. No address is assumed.
+The contact section in `dist/index.html` links to Harsh Gupta’s email, GitHub, LinkedIn and X profiles. Update those links there when the contact details change.
 
 ## Deployment
 

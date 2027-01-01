@@ -205,6 +205,11 @@ button:active,.primary:active,.nav-contact:active{transform:scale(.97)}
 .contact-card{padding:24px;border:1px solid var(--line);border-radius:12px;scroll-margin-top:88px}
 .contact-card p{margin:8px 0 16px;color:var(--muted)}
 .contact-card .primary{display:inline-flex}
+.contact-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.contact-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:7px;font-size:15px;font-weight:600}
+.contact-links a:not(.primary){border:1px solid var(--line);color:var(--text)}
+.contact-links a:not(.primary):hover{border-color:var(--gold);color:var(--gold)}
+.contact-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
 .footer-links{flex-wrap:wrap}.footer-links a:hover{color:var(--gold)}
 @media(max-width:960px){.status-section{grid-template-columns:1fr;gap:24px}.nav-actions{gap:8px}.preview-badge{display:none}}
