@@ -20,4 +20,7 @@ export const files = new Map([
   ['/benchmark-view.js', ['benchmark-view.js', 'text/javascript; charset=utf-8']],
   ['/benchmarks.json', ['benchmarks.json', 'application/json; charset=utf-8']],
   ['/mark.svg', ['mark.svg', 'image/svg+xml']],
+  ['/share-rukfox-v2.png', ['share-rukfox-v2.png', 'image/png']],
+  ['/robots.txt', ['robots.txt', 'text/plain; charset=utf-8']],
+  ['/sitemap.xml', ['sitemap.xml', 'application/xml; charset=utf-8']],
 ]);
