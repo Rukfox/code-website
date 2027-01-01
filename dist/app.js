@@ -19,14 +19,16 @@ document.addEventListener('keydown', event => {
 
 const dialog = document.querySelector('#image-dialog');
 const views = [
-  { id: 'chat', name: 'Agent conversation', alt: 'Rukfox Code agent conversation in an example workspace.', height: 942 },
-  { id: 'plan', name: 'Task planning', alt: 'Rukfox Code task plan with completed, active, and pending steps.', height: 942 },
-  { id: 'review', name: 'Change review', alt: 'Rukfox Code review view showing changed files and review feedback.', height: 942 },
-  { id: 'projects', name: 'Project workspace', alt: 'Rukfox Code project options showing Remove from sidebar in a fictional workspace.', height: 942 },
+  { id: 'current-editor', name: "Studio workspace", alt: "Work with agent chat beside the code editor and project explorer.", height: 817 },
+  { id: 'current-diff', name: "Inline diff", alt: "Inspect additions and deletions and attach comments to specific lines.", height: 817 },
+  { id: 'current-plan', name: "Task planning", alt: "Track completed, active, and pending steps alongside the conversation.", height: 817 },
+  { id: 'current-review', name: "Change review", alt: "Inspect changed files and collect review feedback in the artifact panel.", height: 817 },
+  { id: 'current-settings', name: 'Glass appearance', alt: 'Desktop settings with the Studio glass appearance controls.', height: 817 },
+  { id: 'current-terminal', name: "Integrated terminal", alt: "Open the terminal, problems, and output panel inside Studio.", height: 817 },
 ];
 const tabs = [...document.querySelectorAll('[data-view]')];
 const preview = document.querySelector('#tour-preview');
-let currentView = 1;
+let currentView = 0;
 function selectView(index, focus = false) {
   const previousView = currentView;
   currentView = (index + views.length) % views.length;

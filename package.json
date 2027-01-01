@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
-    "check": "node --check server.mjs && node --check dist/app.js && node --check dist/release-view.js && node --check dist/benchmark-view.js && node --test tests/*.test.mjs"
+    "check": "node --check server.mjs && node --check dist/app.js && node --check dist/contact.js && node --check dist/benchmark-view.js && node --test tests/*.test.mjs"
   },
   "engines": {
     "node": ">=20"

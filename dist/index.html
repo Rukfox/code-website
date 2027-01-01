@@ -12,7 +12,6 @@
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-workspace" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M3 9h18"/></symbol>
     <symbol id="i-remote" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 5h4m-3 13.5h2"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 1 1 17-5Z"/><path d="M8 10h8m-8 4h5"/></symbol>
     <symbol id="i-plan" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10l1.5 1.5L12 9m1 2h3m-8 5h8"/></symbol>
     <symbol id="i-review" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5m-10 6 2 2 4-5"/></symbol>
@@ -32,11 +31,10 @@
       <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       <nav id="navigation" aria-label="Main navigation">
         <a href="#workspace">Workspace</a>
-        <a href="#remote">Remote control</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#downloads">Platforms</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#status">Status</a>
       </nav>
-      <a class="nav-download" href="#downloads"><svg class="icon"><use href="#i-download"/></svg>Download</a>
+      <div class="nav-actions"><span class="preview-badge">Pre-release</span><a class="nav-contact" href="#contact">Contact to try</a></div>
     </div>
   </header>
   <main id="top">
@@ -44,9 +42,9 @@
       <canvas id="contours" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <h1 id="headline">Your coding agents.<br><em>One local IDE.</em></h1>
-        <p>Plan, build, and review with Claude Code, Codex, and ACP agents in a focused desktop workspace. Your runtime and sessions stay on your machine.</p>
+        <p>Work in Glass Studio with Claude Code, Codex, and ACP agents alongside your editor, file explorer, and review tools. Your runtime and sessions stay on your machine.</p>
         <div class="actions">
-          <a class="primary" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download Rukfox Code</a>
+          <a class="primary" href="#contact">Contact to try <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="text-link" href="#workspace">Explore the IDE <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
@@ -54,45 +52,58 @@
         <figcaption class="stage-header">
           <span><img src="mark.svg" alt=""> Rukfox Code</span>
           <div role="group" aria-label="Preview workspace">
-            <button type="button" data-preview="chat" aria-pressed="true">Chat</button>
-            <button type="button" data-preview="plan" aria-pressed="false">Plan</button>
-            <button type="button" data-preview="review" aria-pressed="false">Review</button>
+            <button type="button" data-preview="current-editor" aria-pressed="true">Studio</button>
+            <button type="button" data-preview="current-diff" aria-pressed="false">Inline diff</button>
+            <button type="button" data-preview="current-plan" aria-pressed="false">Task planning</button>
+            <button type="button" data-preview="current-review" aria-pressed="false">Change review</button>
+            <button type="button" data-preview="current-terminal" aria-pressed="false">Integrated terminal</button>
           </div>
-          <button class="caption-zoom" type="button" data-image="chat" aria-label="View full screenshot"><svg class="icon"><use href="#i-expand"/></svg></button>
+          <button class="caption-zoom" type="button" data-image="current-editor" aria-label="View full screenshot"><svg class="icon"><use href="#i-expand"/></svg></button>
         </figcaption>
-        <button class="image-button" type="button" data-image="chat" aria-label="Enlarge workspace screenshot">
-          <img src="ide-chat.png" width="1859" height="942" alt="Rukfox Code agent conversation and composer in an example workspace.">
+        <button class="image-button" type="button" data-image="current-editor" aria-label="Enlarge workspace screenshot">
+          <img src="ide-current-editor.png" width="1538" height="817" alt="Rukfox Code Studio with threads, file explorer, agent conversation, and code editor.">
         </button>
       </figure>
-      <p class="stage-note">Desktop preview · Integrated header, project sidebar, and agent workspace</p>
+      <p class="stage-note">Studio workspace preview · Threads, explorer, agent conversation, and editor</p>
     </section>
     <section class="workspace section" id="workspace">
       <div class="section-heading" data-reveal>
         <div class="overline"><span></span> WORKSPACE TOUR</div>
         <h2>From prompt to patch.</h2>
-        <p>Explore the conversation, task plan, review tools, and project sidebar in the current desktop interface.</p>
+        <p>Explore Glass Studio with agent conversations beside code, plans, diffs, and review. Glass materials are applied to navigation and controls while reading surfaces stay solid.</p>
       </div>
       <div class="tour">
         <div class="tour-tabs" role="tablist" aria-label="Workspace views" aria-orientation="vertical">
-          <button type="button" role="tab" id="tab-chat" data-view="chat" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-chat"/></svg></span><strong>Agent conversation</strong><small>Describe the change and ask your agent to investigate in read-only Plan mode.</small></button>
-          <button type="button" role="tab" id="tab-plan" data-view="plan" aria-selected="true" aria-controls="tour-panel"><span class="tour-icon"><svg class="icon"><use href="#i-plan"/></svg></span><strong>Task planning</strong><small>See which steps are finished, what’s in progress, and what comes next.</small></button>
-          <button type="button" role="tab" id="tab-review" data-view="review" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-review"/></svg></span><strong>Change review</strong><small>Inspect the files your agent changed and bring in a second agent for review.</small></button>
-          <button type="button" role="tab" id="tab-projects" data-view="projects" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-workspace"/></svg></span><strong>Project workspace</strong><small>Organize projects and chats in the sidebar. Remove a project and restore it later without deleting files or sessions.</small></button>
+          <button type="button" role="tab" id="tab-editor" data-view="current-editor" aria-selected="true" aria-controls="tour-panel"><span class="tour-icon"><svg class="icon"><use href="#i-workspace"/></svg></span><strong>Studio workspace</strong><small>Work with agent chat beside the code editor and project explorer.</small></button>
+          <button type="button" role="tab" id="tab-diff" data-view="current-diff" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-review"/></svg></span><strong>Inline diff</strong><small>Inspect additions and deletions and attach comments to specific lines.</small></button>
+          <button type="button" role="tab" id="tab-plan" data-view="current-plan" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-plan"/></svg></span><strong>Task planning</strong><small>Track completed, active, and pending steps alongside the conversation.</small></button>
+          <button type="button" role="tab" id="tab-review" data-view="current-review" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-review"/></svg></span><strong>Change review</strong><small>Inspect changed files and collect review feedback in the artifact panel.</small></button>
+          <button type="button" role="tab" id="tab-terminal" data-view="current-terminal" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-terminal"/></svg></span><strong>Integrated terminal</strong><small>Open the terminal, problems, and output panel inside Studio.</small></button>
+          <button type="button" role="tab" id="tab-settings" data-view="current-settings" aria-selected="false" aria-controls="tour-panel" tabindex="-1"><span class="tour-icon"><svg class="icon"><use href="#i-workspace"/></svg></span><strong>Glass appearance</strong><small>Choose Off, Balanced, or Strong in Desktop Preferences.</small></button>
         </div>
-        <div id="tour-panel" class="tour-panel" role="tabpanel" aria-labelledby="tab-plan" tabindex="0">
-          <button class="image-button" id="tour-image" type="button" data-image="plan" aria-label="Enlarge the task planning screenshot">
-            <img id="tour-preview" src="ide-plan.png" width="1859" height="942" alt="Rukfox Code task plan with completed, active, and pending steps.">
+        <div id="tour-panel" class="tour-panel" role="tabpanel" aria-labelledby="tab-editor" tabindex="0">
+          <button class="image-button" id="tour-image" type="button" data-image="current-editor" aria-label="Enlarge the Studio workspace screenshot">
+            <img id="tour-preview" src="ide-current-editor.png" width="1538" height="817" alt="Rukfox Code Studio workspace with the code editor open.">
             <span class="zoom-hint" aria-hidden="true">↗</span>
           </button>
-          <div class="tour-controls"><span id="view-count">02 / 04</span><div><button type="button" id="previous" aria-label="Previous workspace view">←</button><button type="button" id="next" aria-label="Next workspace view">→</button></div></div>
+          <div class="tour-controls"><span id="view-count">01 / 06</span><div><button type="button" id="previous" aria-label="Previous workspace view">←</button><button type="button" id="next" aria-label="Next workspace view">→</button></div></div>
         </div>
       </div>
     </section>
-    <section class="remote section" id="remote">
+    <section class="section appearance" id="appearance"><div class="section-heading"><div class="overline"><span></span> STUDIO APPEARANCE</div><h2>Adjust the glass effect.</h2><p>Studio glass adds translucent navigation, soft blur, and a subtle highlight to the header and sidebar. Choose Off, Balanced, or Strong in Desktop Preferences. High contrast and reduced transparency use solid surfaces.</p></div></section>
+    <section class="section orchestration" id="orchestration" aria-labelledby="orchestration-title">
+      <div class="section-heading"><div class="overline"><span></span> AGENT ORCHESTRATION</div><h2 id="orchestration-title">Coordinate the work.</h2><p>Use missions to plan multi-step work and follow delegated tasks from the parent conversation.</p></div>
+      <div class="orchestration-details">
+        <details><summary>Mission planning</summary><p>Review mission plans, execution progress, changes, and candidate reviews in the Missions workspace.</p></details>
+        <details><summary>Delegated tasks</summary><p>Inspect child sessions, their provider and status, and open pending approvals or questions from the parent task.</p></details>
+        <details><summary>Project organization</summary><p>Manage threads and files in the sidebar. Remove projects from the sidebar and restore them later without deleting their files or sessions.</p></details>
+      </div>
+    </section>
+    <section class="remote section" id="capabilities">
       <div class="section-heading" data-reveal>
-        <div class="overline"><span></span> REMOTE CONTROL</div>
-        <h2>Step away. Stay in control.</h2>
-        <p>Closing the IDE sends it to the system tray while the local runtime continues. Connect an optional messaging app to handle approvals from your phone.</p>
+        <div class="overline"><span></span> CAPABILITIES</div>
+        <h2>Local by design.</h2>
+        <p>The local runtime manages sessions and approvals for Claude Code, Codex and ACP agents. Optional outbound messaging connections let you respond while away.</p>
       </div>
       <div class="remote-content">
         <div class="channel-tabs" role="group" aria-label="Messaging platforms">
@@ -104,36 +115,25 @@
         <aside class="local-note"><h3>Local by design</h3><p>The runtime and session state stay on your machine. Optional connections use outbound traffic and require no hosted relay.</p></aside>
       </div>
     </section>
-    <section class="section benchmark-section" id="benchmarks" aria-labelledby="benchmark-title">
+<section class="section status-section" id="status" aria-labelledby="status-title">
       <div class="section-heading">
-        <div class="overline"><span></span> PERFORMANCE</div>
-        <h2 id="benchmark-title">Local benchmark results.</h2>
-        <p>Published measurements include their workload and test environment. Results depend on the machine and configuration.</p>
+        <div class="overline"><span></span> RELEASE STATUS</div>
+        <h2 id="status-title">Public release coming soon.</h2>
+        <p>Pre-release · Internal testing in progress. Interested in trying Rukfox Code? Contact the team about testing access.</p>
       </div>
-      <p id="benchmark-status" role="status">No verified benchmark results have been published yet.</p>
-      <div id="benchmark-results"></div>
-    </section>
-    <section class="downloads section" id="downloads">
-      <div class="section-heading" data-reveal>
-        <div class="overline"><span></span> DESKTOP DOWNLOADS</div>
-        <h2>Get Rukfox Code.</h2>
-        <p>Choose your desktop platform. Download links appear here when a public release is available.</p>
-        <p id="release-summary" hidden></p>
-      </div>
-      <div class="download-list" id="download-list" aria-live="polite">
-        <article><span class="platform-icon"><svg class="icon"><use href="#i-windows"/></svg></span><div><h3>Windows</h3><p>Windows x64 setup installer</p></div><span class="release-state">Release pending</span></article>
-        <article><span class="platform-icon"><svg class="icon"><use href="#i-apple"/></svg></span><div><h3>macOS</h3><p>Desktop application</p></div><span class="release-state">Release pending</span></article>
-        <article><span class="platform-icon"><svg class="icon"><use href="#i-terminal"/></svg></span><div><h3>Linux</h3><p>AppImage</p></div><span class="release-state">Release pending</span></article>
+      <div class="contact-card" id="contact" tabindex="-1">
+        <h3>Contact to try</h3>
+        <p id="contact-message">The testing contact destination has not been published yet. Please check back for contact details.</p>
+        <a class="primary" id="contact-link" hidden>Request pre-release testing access <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
   </main>
-  <footer><a class="brand" href="#top"><span class="brand-mark"><img src="mark.svg" alt=""></span><span>Rukfox <b>Code</b></span></a><a href="#top">Back to top ↑</a></footer>
+  <footer><a class="brand" href="#top"><span class="brand-mark"><img src="mark.svg" alt=""></span><span>Rukfox <b>Code</b></span></a><div class="footer-links"><span>Pre-release</span><a href="#contact">Contact to try</a><a href="#top">Back to top ↑</a></div></footer>
   <dialog id="image-dialog" aria-label="Enlarged Rukfox Code screenshot">
     <div class="dialog-bar"><span id="image-caption">Agent conversation</span><button id="close-image" type="button">Close ×</button></div>
-    <img id="dialog-image" src="ide-chat.png" alt="Enlarged Rukfox Code workspace view">
+    <img id="dialog-image" src="ide-current-editor.png" alt="Enlarged Rukfox Code workspace view">
   </dialog>
   <script src="app.js"></script>
-  <script type="module" src="release-view.js"></script>
-  <script type="module" src="benchmark-view.js"></script>
+  <script type="module" src="contact.js"></script>
 </body>
 </html>
