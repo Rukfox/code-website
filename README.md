@@ -37,7 +37,15 @@ Set `contactDestination` in `dist/contact.js` to an owner-verified HTTPS contact
 
 ## Deployment
 
-Deploy reviewed files from `dist/` to a static host. The Node server is for local preview. The public page does not load release metadata or render downloads. Keep any legacy release metadata out of the deployed files.
+Run `npm run build` and deploy `site-output/` to a static host. The Node server is for local preview. The public page does not load release metadata or render downloads. The build excludes legacy release metadata.
+
+## Google Analytics
+
+Create a GA4 property and web stream for Rukfox Code. Set `GA_MEASUREMENT_ID` to its measurement ID (for example, `G-ABC1234567`) in the hosting environment before running `npm run build`. The build creates `site-output/` with the public site and its analytics script. An absent or invalid ID disables tracking.
+
+On Vercel, set the variable under Project Settings → Environment Variables for Production, then redeploy. The measurement ID is visible in the browser when the tag runs. Configure any required consent controls and update the privacy notice before enabling tracking. Verify activity in GA4 Reports → Realtime.
+
+For local preview, set `GA_MEASUREMENT_ID` in your shell before running `npm run dev`.
 
 ## Content
 
